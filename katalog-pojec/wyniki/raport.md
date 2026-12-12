@@ -18,16 +18,17 @@ i rolę, z kontrolą spójności i ślepą próbą.
 
 - Wszystkie 18 163 kandydatów przejrzane w **33 partiach** plus **3 uzupełnienia** (U01–U03).
 - Przeglądający: **Claude Opus 5.5** (partie P01–P33, korekty K01–K05); ocena ostatniej próby
-  nasycenia (próba 3): **DeepSeek** (zmiana przeglądającego na końcowym etapie, odnotowana dla
-  przejrzystości).
+  nasycenia (próba 3): **DeepSeek**; uzupełnienie brakujących not po audycie (K06): **GPT-6 Luna**.
 - Każdy wpis ma status `przyjęty` albo `odrzucony` i uzasadnienie w kolumnie `uwagi`; żaden nie
   został z `do_przeglądu` (bramka G4).
 
 ### Kontrola jakości przeglądu (bez człowieka)
 
-1. **Walidacja formalna każdej partii** (`przeglad.py sprawdz`) — wszystkie partie i korekty przechodzą.
-2. **Spójność między partiami** (`przeglad.py spojnosc`): **268 zwrotów** z różnymi decyzjami w
-   różnych warstwach; rozstrzygnięte w korekcie K03 (ujednolicenie albo uzasadniona różnica opisana w `uwagi`).
+1. **Walidacja formalna każdej partii** (`przeglad.py sprawdz`) — wszystkie 33 partie i 3 uzupełnienia przechodzą.
+2. **Spójność między partiami** (`przeglad.py spojnosc`): po korektach **119 wzorców** ma różne
+   role w różnych warstwach (**268 wierszy**). Różnice wynikają z funkcji warstwy i kontekstu
+   (np. ogólne użycie czasownika vs. wprowadzenie do wyliczenia); wszystkie mają notę wyjaśniającą,
+   0 wierszy bez noty. Braki not z audytu uzupełniono korektą K06.
 3. **Ślepa próba** — 400 wpisów ocenionych niezależnie (nowa sesja bez wglądu w pierwsze decyzje),
    ziarno `20261211` zapisane w repo przed losowaniem:
 
@@ -37,8 +38,13 @@ i rolę, z kontrolą spójności i ślepą próbą.
    | czy wpis niesie typ | 91,3% | 0,768 |
    | klasa roli | 83,5% | 0,768 |
 
+   To są miary zgodności między dwoma przeglądami, a nie trafność względem niezależnego złotego
+   standardu. Po uwzględnieniu korekt końcowy katalog zgadza się z tą próbą w 92,0% statusów i
+   85,75% klas ról; 19 pozycji objęto korektami po próbie. Te dane nie potwierdzają progu 95%.
+   Szczegóły i pozycje sporne: [audyt ślepej próby](../przeglad/audyt_slepej_20261211.md).
+
 - Korekty po kontrolach: K01 (W4, partie P10–P13), K02 (nazwy organów i tryb), K03 (spójność),
-  K04 (nasycenie, próba 1), K05 (nasycenie, próba 2). Łącznie **918 wierszy korekt**.
+  K04–K05 (nasycenie, próby 1–2), K06 (brakujące noty spójności). Łącznie **953 wiersze korekt**.
 
 ## Katalog (`katalog-pojec/katalog.csv`)
 
@@ -62,14 +68,15 @@ i rolę, z kontrolą spójności i ślepą próbą.
 
 ## Nasycenie (bramka G6)
 
-Warunek: w losowej próbie 200 jednostek z reszty nie ma konstrukcji sygnalizującej typ, która po
-dopisaniu objęłaby ≥ 100 fragmentów reszty. Ziarna wszystkich prób w historii git **przed** losowaniem.
+Warunek: w losowej próbie 200 jednostek z reszty nie pojawia się konstrukcja sygnalizująca typ,
+która po dopisaniu objęłaby ≥ 100 fragmentów całej reszty. Częstość konstrukcji liczona jest na
+całej reszcie, nie tylko na próbie. Ziarna wszystkich prób w historii git **przed** losowaniem.
 
 | Iteracja | Ziarno (commit) | Wynik | Działanie |
 | --- | --- | --- | --- |
 | próba 1 | 1 (`f0c5521`) | niespełnione | dziedziczenie z części wspólnej, szyk odwrócony W4, pary W3; korekta K04; uzupełnienia U01–U02 |
 | próba 2 | 2 (`3249485`) | niespełnione | korekta K05 („Warunkiem X jest Y” → obowiązek); uzupełnienie U03 (wykreśla/skreśla) |
-| próba 3 | 3 (`f241f42`) | **spełnione** | najczęstsza konstrukcja poza katalogiem: „organami” — **89** fragmentów reszty < 100 |
+| próba 3 | 3 (`f241f42`) | **spełnione** | ocena 200/200 jednostek; najczęstsza konstrukcja poza katalogiem: „organami” — **89** fragmentów reszty < 100 |
 
 Po próbie 3 kryterium nasycenia jest spełnione: katalog jest pełny w sensie, który się liczy —
 nie istnieje częsta (≥ 100) konstrukcja sygnalizująca typ, której katalog nie zna. Ocena próby 3:

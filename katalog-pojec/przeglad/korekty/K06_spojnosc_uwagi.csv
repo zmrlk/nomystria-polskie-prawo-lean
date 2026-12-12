@@ -1,0 +1,36 @@
+id,status,rola,uwagi
+W7-02527,odrzucony,,korekta K06 – W7: „był” w zdaniu względnym opisuje stan zakładu; W11 „nie był:” wprowadza warunek kwalifikacyjny.
+W1-00421,przyjęty,skladnik:termin,"korekta K06 – W1: „co najmniej na” wskazuje okres; W11 pełni tylko rolę ilościową w końcówce wprowadzenia, bez typu."
+W7-01799,przyjęty,skladnik:termin,"korekta K06 – W7: „co najmniej na” wskazuje okres; W11 pełni tylko rolę ilościową w końcówce wprowadzenia, bez typu."
+W7-02397,odrzucony,,"korekta K06 – W7: imiesłów „dokonane” jest opisem czynności w zdaniu, nie samodzielnym sygnałem typu; W11 „może być dokonane:” zapowiada sposoby."
+W7-00155,przyjęty,typ:obowiązek,"korekta K06 – W7: zwykłe „dokonuje” sygnalizuje obowiązek; W11 po dwukropku wylicza podmioty dokonujące czynności, stąd także właściwość."
+W5-00300,przyjęty,typ:obowiązek,"korekta K06 – W5: „finansuje się” wyraża obowiązek; W11 wylicza źródła finansowania, więc wskazuje także cechę finansowania."
+W5-00112,przyjęty,typ:obowiązek,"korekta K06 – W5: „gromadzi się” wyraża obowiązek; W11 wylicza wpływy na rachunku funduszu, więc opisuje też jego ustrój."
+W7-00027,odrzucony,,korekta K06 – W7: samo „jest” to łącznik bez rozstrzygającej roli; W11 „X jest:” wprowadza definicję lub właściwość wyliczanych desygnatów.
+W7-02857,odrzucony,,korekta K06 – W7: imiesłów „obejmującej” opisuje opinię w zdaniu; W11 zapowiada wyliczenie zakresu opinii.
+W7-00317,odrzucony,,korekta K06 – W7: imiesłów „określając” jest opisowy; W11 zamyka upoważnienie i wprowadza materię delegacji.
+W7-02723,odrzucony,,korekta K06 – W7: imiesłów „określający” opisuje rejestr w zdaniu; W11 zapowiada wymaganą treść regulaminu.
+W7-02268,przyjęty,skladnik:podmiot,"korekta K06 – W7: „organ właściwy do” wskazuje podmiot; W11 dwukropek wylicza sprawy, w których organowi przypisano właściwość."
+W7-01024,przyjęty,skladnik:podmiot,korekta K06 – W1/W7: nazwa formacji identyfikuje podmiot; W11 nazwa w nagłówku przed dwukropkiem sama nie nadaje typu elementom wyliczenia.
+W7-00960,przyjęty,skladnik:podmiot,korekta K06 – W7: nazwa Policji identyfikuje podmiot; W11 nazwa w nagłówku przed dwukropkiem sama nie nadaje typu elementom wyliczenia.
+W7-02182,odrzucony,,korekta K06 – W7: „prawomocne” jest przymiotnikiem opisowym; W11 „staje się prawomocne:” zapowiada moment skutku prawnego.
+W7-01537,przyjęty,skladnik:podmiot,"korekta K06 – W7/W11: „Prezes Urzędu” wskazuje podmiot; W12 tytuł jednostki opisuje organ, więc ma rolę ustrojową."
+W7-00247,przyjęty,typ:obowiązek,"korekta K06 – W7: czasownik „prowadzi” w zdaniu wyraża obowiązek; W11 wylicza podmioty prowadzące postępowanie, stąd także właściwość."
+W7-01670,przyjęty,typ:obowiązek,"korekta K06 – W7: „prowadzą” w zdaniu wyraża obowiązek; W11 wylicza podmioty wykonujące czynność, stąd także właściwość."
+W7-01717,odrzucony,,korekta K06 – W7: „przekazane” jest opisowym imiesłowem; W11 „mogą być przekazane:” wprowadza listę danych podlegających przekazaniu.
+W1-00358,przyjęty,skladnik:odesłanie,korekta K06 – W1: zwrot wskazuje podstawę prawną (odesłanie); W11 „dotychczasowe przepisy …:” kwalifikuje wyliczenie jako przejściowe.
+W5-00150,przyjęty,typ:obowiązek,"korekta K06 – W5: „przetwarza się” wyraża obowiązek; W11 wylicza dane przetwarzane w zbiorze, więc opisuje też jego zawartość."
+W7-02010,przyjęty,typ:obowiązek,korekta K06 – W7: „realizuje” w zdaniu wyraża obowiązek; W11 wylicza podmioty właściwe do realizacji zadania.
+W5-00756,odrzucony,,"korekta K06 – W5: przykład jest zaszumiony przez OCR, więc odrzucenie nie przeczy roli W11 „stosuje się do:” jako sygnału zakresu."
+W7-01875,odrzucony,,"korekta K06 – W7: rzeczownik „stosowania” jest elementem wyliczenia, nie sygnałem typu; W9 „stosowania art.” zawiera jawne odesłanie."
+W7-02566,odrzucony,,korekta K06 – W7: „sumę” jest rzeczownikiem w zdaniu i samo nie określa typu; W11 zapowiada składniki obliczanej wartości.
+W7-00045,odrzucony,,korekta K06 – W7: samo „są” nie rozstrzyga roli; W11 „X są:” wprowadza definicję albo wyliczenie podmiotów.
+W7-02177,odrzucony,,korekta K06 – W7: fraza w środku zdania nie jest samodzielnym sygnałem typu; W11 „w którym określa:” wprowadza wymaganą treść postanowienia.
+W7-01676,odrzucony,,"korekta K06 – W7: „w liczbie” określa ilość w zdaniu; W11 zapowiada wyliczenie liczebności, więc sygnalizuje wartość."
+W1-00016,przyjęty,skladnik:odesłanie,korekta K06 – W1: data i tytuł aktu wskazują źródło odesłania; W7 początek „W ustawie … wprowadza się zmiany” jest formułą zmieniającą.
+W7-00043,odrzucony,,"korekta K06 – W7: samo „w zakresie” jest niedookreślonym wyrażeniem; W9 przed adresem wskazuje odesłanie, W11 wyznacza dziedzinę bez typu."
+W7-00195,przyjęty,typ:obowiązek,"korekta K06 – W7: „wydaje” w zdaniu wyraża obowiązek; W11 wylicza organy wydające, stąd dodatkowo właściwość."
+W7-01404,przyjęty,typ:obowiązek,"korekta K06 – W7: „wykonują” w zdaniu wyraża obowiązek; W11 wylicza podmioty wykonujące zadanie, stąd dodatkowo właściwość."
+W7-00366,odrzucony,,korekta K06 – W7: rzeczownik „wymagania” w wyliczeniu nie nadaje typu samodzielnie; W11 zapowiada listę warunków do spełnienia.
+W7-02377,odrzucony,,"korekta K06 – W7: „wymogi” jest rzeczownikiem w zdaniu, bez samodzielnego sygnału typu; W11 zapowiada listę warunków."
+W7-02257,odrzucony,,"korekta K06 – W7: „wynikającej z” opisuje przyczynę w zdaniu; W9 „wynikającej z art.” wskazuje konkretny przepis, czyli odesłanie."

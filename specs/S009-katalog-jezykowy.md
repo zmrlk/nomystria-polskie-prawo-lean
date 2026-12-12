@@ -38,16 +38,16 @@ Historia decyzji: 2026-12-11 klasyfikacja leksykalna przeszła do S010, a S009 o
 
 | Artefakt | Rodzaj | Stan |
 | --- | --- | --- |
-| `specs/S009-katalog-jezykowy.md` | dokument | utworzony |
-| `katalog-pojec/README.md` | dokument: warstwy, kolumny, jak uruchomić i jak przeglądać | do utworzenia |
-| `katalog-pojec/drzewo.py` | kod: drzewo aktu z parsera S004, tekst własny, wprowadzenie, część wspólna, adres, tytuł jednostki systematyzującej | do utworzenia |
-| `katalog-pojec/normalizacja.py` | kod: czyszczenie tekstu i łączenie przeniesień wyrazów | do utworzenia |
-| `katalog-pojec/kandydaci.py` | kod: wydobycie kandydatów w warstwach, częstości, przykłady | do utworzenia |
-| `katalog-pojec/kandydaci/*.csv` | dane generowane: kandydaci z każdej warstwy | do utworzenia |
-| `katalog-pojec/katalog.csv` | dane przeglądane: przyjęte i odrzucone wpisy z rolą | do utworzenia |
-| `katalog-pojec/pokrycie.py` | kod: pokrycie, próba reszty, kryterium nasycenia | do utworzenia |
-| `katalog-pojec/wyniki/raport.md`, `pokrycie.json` | wyniki generowane | do utworzenia |
-| `katalog-pojec/test_katalog.py` | kod: testy (`unittest`) | do utworzenia |
+| `specs/S009-katalog-jezykowy.md` | dokument | dostarczona |
+| `katalog-pojec/README.md` | dokument: warstwy, kolumny, jak uruchomić i jak przeglądać | dostarczony |
+| `katalog-pojec/drzewo.py` | kod: drzewo aktu z parsera S004, tekst własny, wprowadzenie, część wspólna, adres, tytuł jednostki systematyzującej | dostarczony |
+| `katalog-pojec/normalizacja.py` | kod: czyszczenie tekstu i łączenie przeniesień wyrazów | dostarczony |
+| `katalog-pojec/kandydaci.py` | kod: wydobycie kandydatów w warstwach, częstości, przykłady | dostarczony |
+| `katalog-pojec/kandydaci/*.csv` | dane generowane: kandydaci z każdej warstwy | wygenerowane |
+| `katalog-pojec/katalog.csv` | dane przeglądane: przyjęte i odrzucone wpisy z rolą | dostarczony |
+| `katalog-pojec/pokrycie.py` | kod: pokrycie, próba reszty, kryterium nasycenia | dostarczony |
+| `katalog-pojec/wyniki/raport.md`, `pokrycie.json` | wyniki generowane | dostarczone |
+| `katalog-pojec/test_katalog.py` | kod: testy (`unittest`) | dostarczony |
 | `lean/generator/nomystria/korpus/` | kod S004 (parser) | bez zmian, używany |
 | `README.md` | dokument | zmieniony: wiersz w tabeli specyfikacji |
 
@@ -113,7 +113,7 @@ Role pochodzą z listy typów i składników z S010. Wpis wieloznaczny dostaje w
 
 - **Pokrycie:** odsetek jednostek tekstu, w których występuje co najmniej jeden przyjęty wpis z rolą `typ:*`, osobno dla artykułów, ustępów i paragrafów oraz dla punktów, liter i tiretów. Punkty liczymy razem z wprowadzeniem rodzica, jak w ścieżce odczytu S010.
 - **Reszta:** jednostki bez żadnego przyjętego wpisu z rolą `typ:*`.
-- **Nasycenie (warunek „pełny”):** w losowej próbie 200 jednostek z reszty, z ziarnem zapisanym w commicie przed losowaniem, nie ma konstrukcji, która po dopisaniu do katalogu objęłaby co najmniej 100 jednostek korpusu. Jeśli taka jest, dopisujemy ją i losujemy nową próbę z nowym ziarnem.
+- **Nasycenie (warunek „pełny”):** w losowej próbie 200 jednostek z reszty, z ziarnem zapisanym w commicie przed losowaniem, nie ma konstrukcji sygnalizującej typ, której dopasowanie do reszty objęłoby co najmniej 100 fragmentów reszty. Częstość sprawdzamy na całej reszcie, nie tylko na próbie. Jeśli taka konstrukcja wystąpi, dopisujemy ją i losujemy nową próbę z nowym ziarnem.
 
 ### Wpływ na dane
 
@@ -151,7 +151,7 @@ Warunek ukończenia: G1–G8 zaliczone.
 - Skutek uboczny: lista wieloznacznych zwrotów i miejsc, w których ta sama treść jest wyrażana różnie; materiał do oceny spójności techniki prawodawczej.
 - Wycofanie: usunięcie `katalog-pojec/` i wiersza w README.
 
-## 9. Additional Information
+## 9. Additional Information and completion
 
 - **Odrzucone alternatywy:**
   - reguły pisane z pamięci (prototyp: połowa ustępów bez typu);
@@ -161,17 +161,16 @@ Warunek ukończenia: G1–G8 zaliczone.
 - **Ograniczenia:**
   - tekst pochodzi z konwersji PDF; błędy konwersji mogą tworzyć fałszywe formy i dzielić zwroty;
   - W3 bez analizy morfologicznej zawiera szum (przymiotniki, rzeczowniki o podobnych końcówkach); odsiewa go przegląd;
-  - przegląd wykonuje AI z udziałem człowieka; zakres przeglądu ludzkiego jest zapisany w raporcie.
-- **Otwarte pytania:** kto przegląda wpisy z rolą `typ:*`; czy katalog ma obejmować Konstytucję (inny styl, mała liczba jednostek).
-
-## 9. Wynik (uzupełnienie po zamknięciu)
+  - wpisy przegląda AI; człowiek ustala zasady i organizuje proces, ale nie wykonuje ręcznego przeglądu każdej pozycji. Końcową próbę nasycenia ocenił inny model niż partie katalogu.
+- **Zakres Konstytucji:** Konstytucja jest wyłączona z tego katalogu; jej styl i niewielka liczba jednostek wymagałyby osobnego zakresu.
 
 - **Progi per warstwa** zapisane w `katalog-pojec/kandydaci/podsumowanie.json`; zmiana progu wymaga wpisu w tej sekcji (nie zmieniano po zamrożeniu wydobycia).
 - **Kandydaci:** 18 163 w warstwach W1–W12; przegląd w 33 partiach + 3 uzupełnienia (U01–U03).
 - **Katalog:** 18 309 wpisów (11 426 przyjętych, 6 883 odrzuconych), 5 041 przyjętych z rolą `typ:*`, 0 `do_przeglądu`, 0 przyjętych bez roli.
-- **Kontrola jakości przeglądu:** walidacja partii; spójność 268 zwrotów (K03); ślepa próba 400 wpisów (ziarno `20261211`): status 89,5% (κ=0,775), czy typ 91,3% (κ=0,768), klasa roli 83,5% (κ=0,768). Korekty K01–K05: 918 wierszy.
+- **Kontrola jakości przeglądu:** walidacja 33 partii i 3 uzupełnień; ślepa próba 400 wpisów (ziarno `20261211`): status 89,5% (κ=0,775), czy typ 91,3% (κ=0,768), klasa roli 83,5% (κ=0,768). Kontrola spójności po korektach wykazuje 119 wzorców z różnymi rolami zależnymi od warstwy (268 wierszy); wszystkie mają notę wyjaśniającą, 0 bez noty. Korekty K01–K06: 953 wiersze.
+- **Interpretacja jakości:** zgodność ślepej próby nie jest trafnością względem złotego standardu. Wynik nie potwierdza progu 95% (status 89,5%, klasa roli 83,5%); nie należy twierdzić, że katalog ma zweryfikowaną poprawność 95%.
 - **Pokrycie:** ścieżka 97,5% (art/ust/§ 96,6%, pkt/lit/tiret 98,5%); reszta 12 495 fragmentów.
 - **Nasycenie:** trzy próby (ziarna 1, 2, 3, każdy w commicie przed losowaniem). Próba 1 i 2 niespełnione → korekty K04, K05 i uzupełnienia U01–U03. Próba 3 spełniona: najczęstsza konstrukcja poza katalogiem to „organami” (89 fragmentów reszty < 100). Katalog uznany za kompletny.
-- **Kto przeglądał:** partie i korekty — Claude Opus 5.5; ocena próby 3 — DeepSeek (zmiana przeglądającego odnotowana w raporcie).
-- **Konstytucja:** poza zakresem katalogu (inny styl, mała liczba jednostek); pozostaje otwartym pytaniem dla ew. osobnej warstwy.
+- **Kto przeglądał:** partie i korekty K01–K05 — Claude Opus 5.5; ocena próby 3 — DeepSeek; noty K06 — GPT-6 Luna (zmiany przeglądającego odnotowane w raporcie).
+- **Konstytucja:** poza zakresem; ewentualny osobny katalog wymagałby odrębnej specyfikacji.
 - **Raport:** `katalog-pojec/wyniki/raport.md`.

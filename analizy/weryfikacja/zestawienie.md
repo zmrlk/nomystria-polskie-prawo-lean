@@ -2,8 +2,8 @@
 
 Wygenerowane przez `narzedzia/weryfikacja.py --zestawienie`. Metoda: [S013](../../specs/S013-weryfikacja-krzyzowa-gemini.md).
 
-- Raporty z wynikiem: 241, bez wyniku (`brak`): 0.
-- Znaleziska ocenione: 757. Potwierdzone 726, odrzucone 13 (w tym udokumentowane 13), niepewne 18.
+- Raporty z wynikiem: 247, bez wyniku (`brak`): 0.
+- Znaleziska ocenione: 777. Potwierdzone 746, odrzucone 13 (w tym udokumentowane 13), niepewne 18.
 
 | Ustawa | Znaleziska | Potwierdzone / odrzucone / niepewne |
 | --- | --- | --- |
@@ -32,11 +32,17 @@ Wygenerowane przez `narzedzia/weryfikacja.py --zestawienie`. Metoda: [S013](../.
 | DU/2018/2227 | 2 | 2 / 0 / 0 |
 | DU/2018/2270 | 3 | 3 / 0 / 0 |
 | DU/2018/2529 | 3 | 3 / 0 / 0 |
+| DU/2018/305 | 4 | 4 / 0 / 0 |
+| DU/2018/317 | 4 | 4 / 0 / 0 |
+| DU/2018/416 | 2 | 2 / 0 / 0 |
+| DU/2018/538 | 4 | 4 / 0 / 0 |
 | DU/2018/646 | 3 | 3 / 0 / 0 |
 | DU/2018/647 | 4 | 4 / 0 / 0 |
 | DU/2018/648 | 2 | 2 / 0 / 0 |
 | DU/2018/649 | 4 | 4 / 0 / 0 |
 | DU/2018/723 | 4 | 4 / 0 / 0 |
+| DU/2018/729 | 4 | 4 / 0 / 0 |
+| DU/2018/730 | 2 | 2 / 0 / 0 |
 | DU/2018/770 | 2 | 1 / 0 / 1 |
 | DU/2018/771 | 3 | 3 / 0 / 0 |
 | DU/2018/894 | 4 | 4 / 0 / 0 |

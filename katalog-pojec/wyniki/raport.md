@@ -39,7 +39,9 @@ i rolę, z kontrolą spójności i ślepą próbą.
    | klasa roli | 83,5% | 0,768 |
 
    To są miary zgodności między dwoma przeglądami, a nie trafność względem niezależnego złotego
-   standardu. Dane nie potwierdzają progu 95%: zgodność statusu wyniosła 89,5%, a klasy roli 83,5%.
+   standardu. Po uwzględnieniu korekt końcowy katalog zgadza się z tą próbą w 92,0% statusów i
+   85,75% klas ról; 19 pozycji objęto korektami po próbie. Te dane nie potwierdzają progu 95%.
+   Szczegóły i pozycje sporne: [audyt ślepej próby](../przeglad/audyt_slepej_20261211.md).
 
 - Korekty po kontrolach: K01 (W4, partie P10–P13), K02 (nazwy organów i tryb), K03 (spójność),
   K04–K05 (nasycenie, próby 1–2), K06 (brakujące noty spójności). Łącznie **953 wiersze korekt**.
